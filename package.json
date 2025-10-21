@@ -14,7 +14,8 @@
     "directory": "dist"
   },
   "scripts": {
-    "dev": "bun run --watch src/Program.ts",
+    "dev": "vite",
+    "dev:cli": "bun run --watch src/Program.ts",
     "codegen": "build-utils prepare-v2",
     "build": "pnpm build-esm && pnpm build-annotate && pnpm build-cjs && build-utils pack-v2",
     "build-esm": "tsc -b tsconfig.build.json",
@@ -29,7 +30,9 @@
     "changeset-publish": "pnpm build && TEST_DIST= pnpm vitest && changeset publish"
   },
   "dependencies": {
-    "effect": "latest"
+    "effect": "latest",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@babel/cli": "^7.24.8",
@@ -46,8 +49,11 @@
     "@eslint/eslintrc": "3.1.0",
     "@eslint/js": "9.10.0",
     "@types/node": "^22.5.2",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
     "@typescript-eslint/eslint-plugin": "^8.4.0",
     "@typescript-eslint/parser": "^8.4.0",
+    "@vitejs/plugin-react": "^4.3.1",
     "babel-plugin-annotate-pure-calls": "^0.4.0",
     "eslint": "^9.10.0",
     "eslint-import-resolver-typescript": "^3.6.3",
@@ -58,6 +64,7 @@
     "prettier": "^3.5.3",
     "tsx": "^4.17.0",
     "typescript": "^5.6.2",
+    "vite": "^5.4.2",
     "vitest": "^2.0.5"
   },
   "effect": {
